@@ -1,0 +1,16 @@
+# As saídas da raiz, em ordem alfabética: repassam as saídas dos módulos (o terraform output só mostra as da raiz)
+
+output "sub_redes" {
+  description = "ID de cada sub-rede da vpc-lab-vpc-app."
+  value       = module.base.sub_redes
+}
+
+output "vpc_app_id" {
+  description = "ID da vpc-lab-vpc-app."
+  value       = module.base.vpc_app_id
+}
+
+output "vpc_app_ipv6" {
+  description = "Bloco IPv6 /56 que a AWS deu para a vpc-lab-vpc-app."
+  value       = module.base.vpc_app_ipv6
+}

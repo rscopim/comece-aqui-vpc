@@ -1,0 +1,10 @@
+# Pastas e arquivos que o Terraform cria: não vão para o Git
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+.terraform.tfstate.lock.info
+
+# Valores de cada pessoa (IPs, nomes): ficam só no seu computador
+*.tfvars
