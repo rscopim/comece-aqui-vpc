@@ -9,3 +9,13 @@ provider "aws" {
     tags = merge(var.tags, { Modulo = "base" })
   }
 }
+
+# Módulo 08: alias = um nome para esta configuração, que o main.tf passa ao módulo dns-logs
+provider "aws" {
+  alias  = "dns_logs"
+  region = local.regiao
+
+  default_tags {
+    tags = merge(var.tags, { Modulo = "dns-logs" })
+  }
+}

@@ -10,3 +10,23 @@ variable "tags" {
     Caminho = "terraform" # o identificador de tudo o que foi criado pelo Terraform
   }
 }
+
+# Liga (true) ou desliga (false) o módulo 08: o Flow Log e o DNS privado. Com false, o apply apaga o que ele criou
+variable "dns_logs" {
+  type        = bool
+  description = "Liga o módulo dns-logs (módulo 08 do lab)."
+  default     = false
+}
+
+# Os IPs de agora dos ambientes do CloudShell (módulo 08, parte B). Ficam vazios (null) até lá
+variable "ip_app" {
+  type        = string
+  description = "IP privado de agora do ambiente vpc-lab-cs-app."
+  default     = null
+}
+
+variable "ip_dados" {
+  type        = string
+  description = "IP privado de agora do ambiente vpc-lab-cs-dados."
+  default     = null
+}
