@@ -40,3 +40,9 @@ output "tabela_do_regional" {
   description = "Tabela de rotas que a AWS criou para o NAT regional (módulo 09; null com o módulo desligado)."
   value       = one(module.nat[*].tabela_do_regional)
 }
+
+# Saída do módulo privatelink
+output "dns_endpoint" {
+  description = "Primeiro nome DNS do vpc-lab-ep-sts (módulo 10; null com o módulo desligado)."
+  value       = one(module.privatelink[*].dns_endpoint)
+}

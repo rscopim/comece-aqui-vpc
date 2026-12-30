@@ -38,3 +38,17 @@ module "nat" {
   tabela_app_id     = module.base.tabela_app_id
   vpc_app_id        = module.base.vpc_app_id
 }
+
+# Módulo 10: o endpoint de interface do STS. Liga com privatelink = true
+module "privatelink" {
+  source = "./modules/privatelink"
+  count  = var.privatelink ? 1 : 0
+
+  providers = {
+    aws = aws.privatelink
+  }
+
+  sub_rede_dados_a_id = module.base.sub_redes_dados["vpc-lab-dados-a"]
+  sufixo              = local.sufixo
+  vpc_dados_id        = module.base.vpc_dados_id
+}

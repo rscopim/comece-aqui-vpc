@@ -37,3 +37,10 @@ variable "nat" {
   description = "Liga o módulo nat (módulo 09 do lab)."
   default     = false
 }
+
+# Liga ou desliga o módulo 10: o endpoint de interface do STS
+variable "privatelink" {
+  type        = bool
+  description = "Liga o módulo privatelink (módulo 10 do lab)."
+  default     = false
+}
