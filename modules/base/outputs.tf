@@ -1,4 +1,4 @@
-# Saídas da base: os IDs que o console pede (CloudShell, conferências) e os próximos módulos usam
+# Saídas da base (agora com os grupos): os IDs que o console pede (CloudShell, conferências) e os próximos módulos usam
 output "vpc_app_id" {
   description = "ID da vpc-lab-vpc-app."
   value       = aws_vpc.app.id
@@ -13,4 +13,15 @@ output "vpc_app_ipv6" {
 output "sub_redes" {
   description = "ID de cada sub-rede da vpc-lab-vpc-app."
   value       = { for nome, s in aws_subnet.app : nome => s.id }
+}
+
+# Os IDs dos grupos: o CloudShell (módulo 07) pede o grupo de cada ambiente
+output "grupos" {
+  description = "ID de cada grupo de segurança da vpc-lab-vpc-app."
+  value = {
+    "vpc-lab-sg-eice" = aws_security_group.eice.id
+    "vpc-lab-sg-web"  = aws_security_group.web.id
+    "vpc-lab-sg-app"  = aws_security_group.app.id
+    "vpc-lab-sg-db"   = aws_security_group.db.id
+  }
 }

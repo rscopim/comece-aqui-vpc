@@ -1,5 +1,10 @@
 # As saídas da raiz, em ordem alfabética: repassam as saídas dos módulos (o terraform output só mostra as da raiz)
 
+output "grupos" {
+  description = "ID de cada grupo de segurança da vpc-lab-vpc-app."
+  value       = module.base.grupos
+}
+
 output "sub_redes" {
   description = "ID de cada sub-rede da vpc-lab-vpc-app."
   value       = module.base.sub_redes
