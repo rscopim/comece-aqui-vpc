@@ -30,3 +30,10 @@ variable "ip_dados" {
   description = "IP privado de agora do ambiente vpc-lab-cs-dados."
   default     = null
 }
+
+# Liga ou desliga o módulo 09: os NAT Gateways
+variable "nat" {
+  type        = bool
+  description = "Liga o módulo nat (módulo 09 do lab)."
+  default     = false
+}

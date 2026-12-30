@@ -34,3 +34,9 @@ output "vpc_dados_id" {
   description = "ID da vpc-lab-vpc-dados."
   value       = module.base.vpc_dados_id
 }
+
+# Saída do módulo nat: one() devolve o valor com o módulo ligado e null com ele desligado (count = 0)
+output "tabela_do_regional" {
+  description = "Tabela de rotas que a AWS criou para o NAT regional (módulo 09; null com o módulo desligado)."
+  value       = one(module.nat[*].tabela_do_regional)
+}

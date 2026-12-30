@@ -23,3 +23,18 @@ module "dns_logs" {
   vpc_app_id   = module.base.vpc_app_id # as saídas da base: o Terraform sabe que a base vem primeiro
   vpc_dados_id = module.base.vpc_dados_id
 }
+
+# Módulo 09: os NAT Gateways. Liga com nat = true
+module "nat" {
+  source = "./modules/nat"
+  count  = var.nat ? 1 : 0
+
+  providers = {
+    aws = aws.nat
+  }
+
+  sub_rede_pub_a_id = module.base.sub_redes["vpc-lab-pub-a"]
+  sufixo            = local.sufixo
+  tabela_app_id     = module.base.tabela_app_id
+  vpc_app_id        = module.base.vpc_app_id
+}
