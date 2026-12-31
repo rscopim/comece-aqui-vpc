@@ -52,3 +52,18 @@ module "privatelink" {
   sufixo              = local.sufixo
   vpc_dados_id        = module.base.vpc_dados_id
 }
+
+# Módulo 11: o Transit Gateway e a VPC temporária. Liga com transit = true
+module "transit" {
+  source = "./modules/transit"
+  count  = var.transit ? 1 : 0
+
+  providers = {
+    aws = aws.transit
+  }
+
+  sub_rede_app_a_id = module.base.sub_redes["vpc-lab-app-a"]
+  sufixo            = local.sufixo
+  tabela_app_id     = module.base.tabela_app_id
+  vpc_app_id        = module.base.vpc_app_id
+}

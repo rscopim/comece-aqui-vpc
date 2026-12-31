@@ -44,3 +44,10 @@ variable "privatelink" {
   description = "Liga o módulo privatelink (módulo 10 do lab)."
   default     = false
 }
+
+# Liga ou desliga o módulo 11: o Transit Gateway e a VPC temporária
+variable "transit" {
+  type        = bool
+  description = "Liga o módulo transit (módulo 11 do lab)."
+  default     = false
+}

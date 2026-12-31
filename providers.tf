@@ -39,3 +39,13 @@ provider "aws" {
     tags = merge(var.tags, { Modulo = "privatelink" })
   }
 }
+
+# Módulo 11: alias = um nome para esta configuração, que o main.tf passa ao módulo transit
+provider "aws" {
+  alias  = "transit"
+  region = local.regiao
+
+  default_tags {
+    tags = merge(var.tags, { Modulo = "transit" })
+  }
+}

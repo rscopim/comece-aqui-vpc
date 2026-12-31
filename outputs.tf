@@ -46,3 +46,19 @@ output "dns_endpoint" {
   description = "Primeiro nome DNS do vpc-lab-ep-sts (módulo 10; null com o módulo desligado)."
   value       = one(module.privatelink[*].dns_endpoint)
 }
+
+# Saídas do módulo transit: os IDs que o CloudShell pede
+output "grupo_temp" {
+  description = "ID do vpc-lab-sg-temp (módulo 11)."
+  value       = one(module.transit[*].grupo_temp)
+}
+
+output "sub_rede_temp_a" {
+  description = "ID da vpc-lab-temp-a (módulo 11)."
+  value       = one(module.transit[*].sub_rede_temp_a)
+}
+
+output "vpc_temp_id" {
+  description = "ID da vpc-lab-vpc-temp (módulo 11)."
+  value       = one(module.transit[*].vpc_temp_id)
+}
